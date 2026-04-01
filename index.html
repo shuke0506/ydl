@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YDL - Your Dream Luminous | 水晶珠宝独立站</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary-color:#D4AF37;--secondary-color:#8B8680;--accent-color:#C0C0C0;--text-dark:#2D2D2D;--text-light:#6B6B6B;--bg-light:#F8F8F8;--white:#FFFFFF;--dark-gray:#1A1A1A;--light-gray:#E8E8E8;--font-serif:'Playfair Display',serif;--font-sans:'Inter',sans-serif;--card-shadow:0 10px 30px rgba(0,0,0,0.1);--card-hover-shadow:0 20px 50px rgba(0,0,0,0.15)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:var(--font-sans);color:var(--text-dark);background:var(--bg-light);min-height:100vh;overflow-x:hidden}
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:1rem 0;border-bottom:1px solid var(--light-gray);transition:all 0.3s ease}
+        .navbar.scrolled{box-shadow:0 5px 20px rgba(0,0,0,0.1)}
+        .nav-container{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--primary-color);text-decoration:none;letter-spacing:1px}
+        .nav-menu{display:flex;gap:3rem}
+        .nav-link{color:var(--text-dark);text-decoration:none;font-size:0.95rem;font-weight:500;letter-spacing:0.5px;transition:all 0.3s ease;position:relative}
+        .nav-link::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--primary-color);transition:width 0.3s ease}
+        .nav-link:hover::after{width:100%}
+        .nav-link:hover{color:var(--primary-color)}
+        .lang-switch{display:flex;align-items:center;gap:0.5rem}
+        .lang-btn{background:none;border:none;color:var(--text-dark);cursor:pointer;font-size:0.9rem;font-weight:500;transition:all 0.3s ease;padding:0.5rem 1rem;border-radius:20px}
+        .lang-btn:hover,.lang-btn.active{background:var(--primary-color);color:var(--white)}
+        .lang-divider{color:var(--text-light)}
+        .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;background:linear-gradient(135deg,#f8f8f8 0%,#e8e8e8 100%);overflow:hidden}
+        .hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23D4AF37" opacity="0.1"/></svg>') repeat;animation:float 20s ease-in-out infinite}
+        @keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-20px)}}
+        .hero-content{text-align:center;max-width:800px;position:relative;z-index:1;padding:0 2rem}
+        .hero-title{font-family:var(--font-serif);font-size:4.5rem;font-weight:700;color:var(--text-dark);margin-bottom:1.5rem;letter-spacing:-1px;line-height:1.1}
+        .hero-subtitle{font-size:1.25rem;color:var(--text-light);font-weight:400;letter-spacing:1px;margin-bottom:3rem;line-height:1.6}
+        .cta-button{display:inline-block;padding:1.2rem 3.5rem;background:var(--primary-color);color:var(--white);text-decoration:none;font-size:1rem;font-weight:600;letter-spacing:1px;border-radius:50px;transition:all 0.3s ease;box-shadow:var(--card-shadow);text-transform:uppercase}
+        .cta-button:hover{transform:translateY(-3px);box-shadow:var(--card-hover-shadow);background:#B89429}
+        .collection,.energy,.about,.categories{padding:8rem 2rem;background:var(--white)}
+        .collection{background:var(--bg-light)}
+        .category-section{background:var(--white);border-radius:25px;padding:4rem;margin-bottom:4rem;box-shadow:var(--card-shadow);border:1px solid var(--light-gray)}
+        .category-header{text-align:center;margin-bottom:4rem}
+        .category-title{font-family:var(--font-serif);font-size:2.8rem;font-weight:700;color:var(--text-dark);margin-bottom:1.5rem;letter-spacing:-1px}
+        .category-subtitle{font-size:1.15rem;color:var(--text-light);font-weight:400;line-height:1.6}
+        .category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem}
+        .category-card{background:var(--white);border-radius:20px;padding:2.5rem;text-align:center;transition:all 0.3s ease;border:1px solid var(--light-gray);box-shadow:var(--card-shadow);cursor:pointer}
+        .category-card:hover{transform:translateY(-10px);box-shadow:var(--card-hover-shadow);border-color:var(--primary-color)}
+        .category-icon{font-size:3.5rem;margin-bottom:2rem;color:var(--primary-color)}
+        .category-name{font-family:var(--font-serif);font-size:1.4rem;color:var(--text-dark);margin-bottom:0.75rem;font-weight:600}
+        .category-count{font-size:0.95rem;color:var(--text-light);font-weight:500}
+        .featured-section{margin-bottom:6rem}
+        .featured-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4rem}
+        .section-title-left{font-family:var(--font-serif);font-size:2.8rem;font-weight:700;color:var(--text-dark);letter-spacing:-1px}
+        .view-all-btn{background:none;border:2px solid var(--primary-color);color:var(--primary-color);padding:1rem 2.5rem;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;text-transform:uppercase;letter-spacing:1px}
+        .view-all-btn:hover{background:var(--primary-color);color:var(--white);transform:translateY(-2px);box-shadow:var(--card-shadow)}
+        .container{max-width:1200px;margin:0 auto}
+        .section-title{font-family:var(--font-serif);font-size:3.2rem;font-weight:700;color:var(--text-dark);text-align:center;margin-bottom:1.5rem;letter-spacing:-1px}
+        .section-subtitle{font-size:1.15rem;color:var(--text-light);text-align:center;font-weight:400;margin-bottom:4rem;line-height:1.6;max-width:800px;margin-left:auto;margin-right:auto}
+        .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:3rem}
+        .product-card{background:var(--white);border-radius:25px;padding:3rem;text-align:center;transition:all 0.3s ease;border:1px solid var(--light-gray);position:relative;overflow:hidden;box-shadow:var(--card-shadow)}
+        .product-card:hover{transform:translateY(-12px);box-shadow:var(--card-hover-shadow);border-color:var(--primary-color)}
+        .product-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent,rgba(212,175,55,0.1),transparent);transform:rotate(45deg);transition:all 0.6s ease;opacity:0}
+        .product-card:hover::before{opacity:1;animation:shine 1.5s ease-in-out}
+        @keyframes shine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+        .product-image{width:180px;height:180px;margin:0 auto 2.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(139,134,128,0.1));border:3px solid var(--light-gray);overflow:hidden;box-shadow:var(--card-shadow);transition:all 0.3s ease}
+        .product-image:hover{transform:scale(1.05);box-shadow:var(--card-hover-shadow);border-color:var(--primary-color)}
+        .product-image img{width:100%;height:100%;object-fit:cover;border-radius:50%;transition:all 0.3s ease}
+        .product-card:hover .product-image img{transform:scale(1.1)}
+        .product-name{font-family:var(--font-serif);font-size:1.6rem;color:var(--text-dark);margin-bottom:0.75rem;font-weight:600}
+        .product-name-en{font-size:0.9rem;color:var(--text-light);margin-bottom:2rem;font-weight:500;text-transform:uppercase;letter-spacing:1px}
+        .product-desc{font-size:0.95rem;color:var(--text-light);margin-bottom:2.5rem;line-height:1.6}
+        .product-price{font-size:1.8rem;font-weight:700;color:var(--primary-color);margin-bottom:2.5rem;font-family:var(--font-serif)}
+        .shop-now-btn{display:inline-block;padding:1rem 2.5rem;background:var(--primary-color);color:var(--white);text-decoration:none;font-size:0.95rem;font-weight:600;border-radius:50px;transition:all 0.3s ease;box-shadow:var(--card-shadow);text-transform:uppercase;letter-spacing:1px}
+        .shop-now-btn:hover{transform:translateY(-2px);box-shadow:var(--card-hover-shadow);background:#B89429}
+        .energy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem}
+        .energy-card{background:var(--white);border-radius:25px;padding:3rem;text-align:center;transition:all 0.3s ease;border:1px solid var(--light-gray);box-shadow:var(--card-shadow)}
+        .energy-card:hover{transform:translateY(-10px);box-shadow:var(--card-hover-shadow);border-color:var(--primary-color)}
+        .energy-card.love{border-top:4px solid #E91E63}
+        .energy-card.wealth{border-top:4px solid #FF9800}
+        .energy-card.protection{border-top:4px solid #2196F3}
+        .energy-card.wisdom{border-top:4px solid #9C27B0}
+        .energy-icon{font-size:4rem;margin-bottom:2rem;color:var(--primary-color)}
+        .energy-title{font-family:var(--font-serif);font-size:1.6rem;color:var(--text-dark);margin-bottom:1rem;font-weight:600}
+        .energy-desc{font-size:1rem;color:var(--text-light);line-height:1.6}
+        .about-content{background:var(--white);border-radius:25px;padding:4rem;border:1px solid var(--light-gray);box-shadow:var(--card-shadow)}
+        .about-text p{font-size:1.15rem;color:var(--text-dark);line-height:1.8;margin-bottom:2rem}
+        .contact-info{margin-top:3rem;padding-top:3rem;border-top:1px solid var(--light-gray)}
+        .contact-info h3{font-family:var(--font-serif);font-size:1.8rem;color:var(--text-dark);margin-bottom:1.5rem;font-weight:600}
+        .contact-info p{color:var(--text-light);margin-bottom:1rem;font-size:1.1rem;line-height:1.6}
+        .footer{padding:4rem 2rem;background:var(--dark-gray);color:var(--white)}
+        .footer-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+        .footer-brand{flex:1;min-width:250px}
+        .footer-brand .logo{color:var(--primary-color);margin-bottom:1rem;display:inline-block}
+        .footer-brand p{color:var(--accent-color);font-size:0.95rem;line-height:1.6}
+        .footer-links{display:flex;gap:3rem;flex:2;justify-content:center}
+        .footer-link-group h4{font-family:var(--font-serif);font-size:1.2rem;color:var(--white);margin-bottom:1.5rem;font-weight:600}
+        .footer-link-group ul{list-style:none}
+        .footer-link-group li{margin-bottom:0.75rem}
+        .footer-link-group a{color:var(--accent-color);text-decoration:none;font-size:0.9rem;transition:all 0.3s ease}
+        .footer-link-group a:hover{color:var(--primary-color)}
+        .footer-copyright{width:100%;text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1)}
+        .footer-copyright p{color:var(--accent-color);font-size:0.85rem}
+        @media (max-width:768px){.nav-menu{display:none}.hero-title{font-size:2.8rem}.section-title{font-size:2.2rem}.section-title-left{font-size:2.2rem}.category-section{padding:2.5rem}.product-card{padding:2rem}.footer-links{flex-direction:column;gap:2rem}.footer-content{flex-direction:column;text-align:center}}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">YDL</a>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link" data-zh="首页" data-en="Home">首页</a>
+                <a href="#collection" class="nav-link" data-zh="珍品系列" data-en="Collection">珍品系列</a>
+                <a href="#energy" class="nav-link" data-zh="能量分类" data-en="Energy">能量分类</a>
+                <a href="#about" class="nav-link" data-zh="关于YDL" data-en="About">关于YDL</a>
+                <a href="diy.html" class="nav-link" data-zh="定制设计" data-en="DIY Design">定制设计</a>
+            </div>
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="zh">中文</button>
+                <span class="lang-divider">/</span>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" data-zh="点亮你的光芒" data-en="Illuminate Your Inner Light">点亮你的光芒</h1>
+            <p class="hero-subtitle" data-zh="精选天然水晶 · 传承灵性能量 · 唤醒内在力量" data-en="Natural Crystals · Spiritual Energy · Awaken Inner Power">精选天然水晶 · 传承灵性能量 · 唤醒内在力量</p>
+            <a href="#collection" class="cta-button">
+                <span data-zh="探索珍品" data-en="Explore Collection">探索珍品</span>
+            </a>
+        </div>
+    </section>
+
+    <section id="categories" class="categories">
+        <div class="container">
+            <div class="category-section">
+                <div class="category-header">
+                    <h2 class="category-title" data-zh="按分类浏览" data-en="Explore by Category">按分类浏览</h2>
+                    <p class="category-subtitle" data-zh="发现适合你的水晶珠宝系列" data-en="Discover crystal jewelry collections for you">发现适合你的水晶珠宝系列</p>
+                </div>
+                <div class="category-grid" id="categoryGrid"></div>
+            </div>
+
+            <div class="featured-section">
+                <div class="featured-header">
+                    <h2 class="section-title-left" data-zh="精选水晶" data-en="Featured Crystals">精选水晶</h2>
+                    <button class="view-all-btn" data-zh="查看全部" data-en="View All">查看全部</button>
+                </div>
+                <div class="products-grid" id="productsGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="collection" class="collection">
+        <div class="container">
+            <h2 class="section-title" data-zh="镇店珍品" data-en="Masterpiece Collection">镇店珍品</h2>
+            <p class="section-subtitle" data-zh="15款能量水晶 · 每一颗都是大自然的馈赠" data-en="15 Energy Crystals · Each is Nature's Gift">15款能量水晶 · 每一颗都是大自然的馈赠</p>
+
+            <div class="featured-section">
+                <div class="featured-header">
+                    <h3 class="section-title-left" data-zh="畅销珍品" data-en="Bestsellers">畅销珍品</h3>
+                    <button class="view-all-btn" data-zh="查看全部" data-en="View All">查看全部</button>
+                </div>
+                <div class="products-grid" id="bestsellersGrid"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="energy" class="energy">
+        <div class="container">
+            <h2 class="section-title" data-zh="能量分类" data-en="Energy Categories">能量分类</h2>
+            <div class="energy-grid">
+                <div class="energy-card love">
+                    <div class="energy-icon">💗</div>
+                    <h3 class="energy-title" data-zh="爱之能量" data-en="Love Energy">爱之能量</h3>
+                    <p class="energy-desc" data-zh="粉晶 · 草莓晶 · 红胶花" data-en="Rose Quartz · Strawberry Quartz · Red Flower Quartz">粉晶 · 草莓晶 · 红胶花</p>
+                </div>
+                <div class="energy-card wealth">
+                    <div class="energy-icon">💰</div>
+                    <h3 class="energy-title" data-zh="财富能量" data-en="Wealth Energy">财富能量</h3>
+                    <p class="energy-desc" data-zh="金发晶 · 黄水晶 · 绿幽灵" data-en="Golden Rutilated Quartz · Citrine · Green Phantom">金发晶 · 黄水晶 · 绿幽灵</p>
+                </div>
+                <div class="energy-card protection">
+                    <div class="energy-icon">🛡️</div>
+                    <h3 class="energy-title" data-zh="守护能量" data-en="Protection Energy">守护能量</h3>
+                    <p class="energy-desc" data-zh="黑发晶 · 黑虎眼 · 蓝晶石" data-en="Black Tourmalinated Quartz · Black Tiger Eye · Kyanite">黑发晶 · 黑虎眼 · 蓝晶石</p>
+                </div>
+                <div class="energy-card wisdom">
+                    <div class="energy-icon">✨</div>
+                    <h3 class="energy-title" data-zh="智慧能量" data-en="Wisdom Energy">智慧能量</h3>
+                    <p class="energy-desc" data-zh="紫水晶 · 白幽灵 · 超七多宝" data-en="Amethyst · White Phantom · Super Seven">紫水晶 · 白幽灵 · 超七多宝</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title" data-zh="关于 YDL" data-en="About YDL">关于 YDL</h2>
+                <div class="about-text">
+                    <p data-zh="YDL — Your Dream Luminous（你的梦想发光）。我们相信每颗水晶都承载着大自然的能量与智慧。" data-en="YDL — Your Dream Luminous. We believe every crystal carries nature's energy and wisdom.">YDL — Your Dream Luminous（你的梦想发光）。我们相信每颗水晶都承载着大自然的能量与智慧。</p>
+                    <p data-zh="从马达加斯加的粉晶到乌拉圭的紫晶，从巴西的碧玺到中国东海的水晶，我们足迹遍布全球，只为寻找最纯净、最具能量的天然水晶。" data-en="From Madagascar's rose quartz to Uruguay's amethyst, from Brazil's tourmaline to China's quartz, we travel the world to find the purest, most powerful natural crystals.">从马达加斯加的粉晶到乌拉圭的紫晶，从巴西的碧玺到中国东海的水晶，我们足迹遍布全球，只为寻找最纯净、最具能量的天然水晶。</p>
+                    <p data-zh="YDL 不仅仅是一个品牌，更是灵性成长的伙伴。愿每一颗水晶都能点亮你内心的光芒。" data-en="YDL is not just a brand, but a partner in spiritual growth. May each crystal illuminate the light within you.">YDL 不仅仅是一个品牌，更是灵性成长的伙伴。愿每一颗水晶都能点亮你内心的光芒。</p>
+                </div>
+                <div class="contact-info">
+                    <h3 data-zh="联系我们" data-en="Contact Us">联系我们</h3>
+                    <p>📧 contact@ydl-crystals.com</p>
+                    <p>📱 +86 138 0000 0000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">YDL</div>
+                    <p data-zh="Your Dream Luminous" data-en="Your Dream Luminous">Your Dream Luminous</p>
+                    <p data-zh="每颗水晶都承载着大自然的能量与智慧" data-en="Every crystal carries nature's energy and wisdom">每颗水晶都承载着大自然的能量与智慧</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4 data-zh="产品" data-en="Products">产品</h4>
+                        <ul>
+                            <li><a href="#collection" data-zh="珍品系列" data-en="Collection">珍品系列</a></li>
+                            <li><a href="#energy" data-zh="能量分类" data-en="Energy">能量分类</a></li>
+                            <li><a href="diy.html" data-zh="定制设计" data-en="DIY Design">定制设计</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4 data-zh="关于我们" data-en="About Us">关于我们</h4>
+                        <ul>
+                            <li><a href="#about" data-zh="品牌故事" data-en="Brand Story">品牌故事</a></li>
+                            <li><a href="#about" data-zh="联系我们" data-en="Contact Us">联系我们</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4 data-zh="客户服务" data-en="Customer Service">客户服务</h4>
+                        <ul>
+                            <li><a href="#" data-zh="配送政策" data-en="Shipping Policy">配送政策</a></li>
+                            <li><a href="#" data-zh="退换政策" data-en="Return Policy">退换政策</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    <p data-zh="© 2026 YDL Crystal Jewelry. All rights reserved." data-en="© 2026 YDL Crystal Jewelry. All rights reserved.">© 2026 YDL Crystal Jewelry. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colorful%20crackle%20rainbow%20fluorite%20bracelet%20with%20YDL%20logo%20on%20black%20background&image_size=square_hd', name: '彩虹萤石', nameEn: 'Rainbow Fluorite', desc: '平衡能量、提升直觉、净化心灵', descEn: 'Balances energy, enhances intuition, purifies soul', price: '¥1,299' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=green%20aquamarine%20bracelet%20with%20silver%20spiral%20charm%20on%20wooden%20base&image_size=square_hd', name: '海蓝宝', nameEn: 'Aquamarine', desc: '平静心情、增强沟通、带来勇气', descEn: 'Calms emotions, enhances communication, brings courage', price: '¥899' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=purple%20crackle%20fluorite%20bracelet%20with%20YDL%20logo%20on%20black%20background&image_size=square_hd', name: '紫萤石', nameEn: 'Purple Fluorite', desc: '开发智慧、提升专注力、平衡能量', descEn: 'Develops wisdom, enhances focus, balances energy', price: '¥999' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=rose%20quartz%20bracelet%20with%20silver%20beads%20on%20pink%20background&image_size=square_hd', name: '粉晶', nameEn: 'Rose Quartz', desc: '招桃花、增进人际关系、舒缓情绪', descEn: 'Attracts love, improves relationships, soothes emotions', price: '¥399' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=strawberry%20quartz%20bracelet%20with%20gold%20accents&image_size=square_hd', name: '草莓晶', nameEn: 'Strawberry Quartz', desc: '增强魅力、吸引正缘、提升自信', descEn: 'Enhances charm, attracts true love, boosts confidence', price: '¥599' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=red%20flower%20quartz%20bracelet%20with%20silver%20details&image_size=square_hd', name: '红胶花', nameEn: 'Red Flower Quartz', desc: '疗愈心轮、释放创伤、温暖心灵', descEn: 'Heals heart chakra, releases trauma, warms the soul', price: '¥699' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=golden%20rutilated%20quartz%20bracelet%20with%20gold%20beads&image_size=square_hd', name: '金发晶', nameEn: 'Golden Rutilated Quartz', desc: '正财偏财、事业贵人、增强气场', descEn: 'Wealth luck, career benefactors, enhances aura', price: '¥1,299' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=citrine%20bracelet%20with%20yellow%20gold%20accents&image_size=square_hd', name: '黄水晶', nameEn: 'Citrine', desc: '招财聚财、提升智慧、带来好运', descEn: 'Attracts wealth, enhances wisdom, brings good luck', price: '¥499' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=green%20phantom%20quartz%20bracelet%20with%20silver%20details&image_size=square_hd', name: '绿幽灵', nameEn: 'Green Phantom', desc: '正财运、事业运、旺贵人', descEn: 'Career wealth, business luck, attracts benefactors', price: '¥899' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=black%20tourmalinated%20quartz%20bracelet&image_size=square_hd', name: '黑发晶', nameEn: 'Black Tourmalinated Quartz', desc: '辟邪挡煞、吸收负能量、保护磁场', descEn: 'Protects from evil, absorbs negativity, shields aura', price: '¥799' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=black%20tiger%20eye%20bracelet%20with%20silver%20accents&image_size=square_hd', name: '黑虎眼', nameEn: 'Black Tiger Eye', desc: '增强勇气、坚定信念、辟邪护身', descEn: 'Boosts courage, strengthens faith, protective stone', price: '¥399' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=blue%20kyanite%20bracelet%20with%20silver%20beads&image_size=square_hd', name: '蓝晶石', nameEn: 'Kyanite', desc: '疏通脉轮、清理负能量、提升直觉', descEn: 'Aligns chakras, clears negativity, enhances intuition', price: '¥599' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=amethyst%20bracelet%20with%20purple%20accents&image_size=square_hd', name: '紫水晶', nameEn: 'Amethyst', desc: '开发智慧、稳定情绪、助眠安神', descEn: 'Develops wisdom, stabilizes emotions, aids sleep', price: '¥499' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=white%20phantom%20quartz%20bracelet&image_size=square_hd', name: '白幽灵', nameEn: 'White Phantom', desc: '净化心灵、提升灵性、带来好运', descEn: 'Purifies soul, enhances spirituality, brings luck', price: '¥799' },
+            { image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=super%20seven%20bracelet%20with%20rainbow%20colors&image_size=square_hd', name: '超七多宝', nameEn: 'Super Seven', desc: '综合能量、打通脉轮、提升频率', descEn: 'Combined energy, opens chakras, raises vibration', price: '¥1,999' }
+        ];
+
+        function renderProducts(lang) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-name-en">${product.nameEn}</p>
+                    <p class="product-desc">${lang === 'zh' ? product.desc : product.descEn}</p>
+                    <p class="product-price">${product.price}</p>
+                    <a href="#" class="shop-now-btn">${lang === 'zh' ? '立即购买' : 'Shop Now'}</a>
+                </div>
+            `).join('');
+        }
+
+        function renderCategories(lang) {
+            const categories = [
+                { icon: '💎', name: '手链', nameEn: 'Bracelets', count: 8 },
+                { icon: '✨', name: '项链', nameEn: 'Necklaces', count: 6 },
+                { icon: '💍', name: '戒指', nameEn: 'Rings', count: 5 },
+                { icon: '👂', name: '耳环', nameEn: 'Earrings', count: 4 },
+                { icon: '📿', name: '念珠', nameEn: 'Mala', count: 3 },
+                { icon: '🎨', name: '定制', nameEn: 'Custom', count: 2 }
+            ];
+            
+            const categoryGrid = document.getElementById('categoryGrid');
+            categoryGrid.innerHTML = categories.map(category => `
+                <div class="category-card">
+                    <div class="category-icon">${category.icon}</div>
+                    <h3 class="category-name">${lang === 'zh' ? category.name : category.nameEn}</h3>
+                    <p class="category-count">${category.count} ${lang === 'zh' ? '款' : 'items'}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderBestsellers(lang) {
+            const bestsellers = products.slice(0, 6);
+            const bestsellersGrid = document.getElementById('bestsellersGrid');
+            bestsellersGrid.innerHTML = bestsellers.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <h3 class="product-name">${product.name}</h3>
+                    <p class="product-name-en">${product.nameEn}</p>
+                    <p class="product-desc">${lang === 'zh' ? product.desc : product.descEn}</p>
+                    <p class="product-price">${product.price}</p>
+                    <a href="#" class="shop-now-btn">${lang === 'zh' ? '立即购买' : 'Shop Now'}</a>
+                </div>
+            `).join('');
+        }
+
+        function switchLanguage(lang) {
+            document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            renderProducts(lang);
+            renderCategories(lang);
+            renderBestsellers(lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('zh');
+            renderCategories('zh');
+            renderBestsellers('zh');
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchLanguage(btn.getAttribute('data-lang'));
+                });
+            });
+        });
+    </script>
+</body>
+</html>

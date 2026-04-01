@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YDL 水晶定制 | 在线 DIY 设计器</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary-color:#D4AF37;--secondary-color:#8B8680;--accent-color:#C0C0C0;--text-dark:#2D2D2D;--text-light:#6B6B6B;--bg-light:#F8F8F8;--white:#FFFFFF;--dark-gray:#1A1A1A;--light-gray:#E8E8E8;--font-serif:'Playfair Display',serif;--font-sans:'Inter',sans-serif;--card-shadow:0 10px 30px rgba(0,0,0,0.1);--card-hover-shadow:0 20px 50px rgba(0,0,0,0.15)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:var(--font-sans);color:var(--text-dark);background:var(--bg-light);min-height:100vh;overflow-x:hidden}
+        .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:1rem 0;border-bottom:1px solid var(--light-gray);transition:all 0.3s ease}
+        .navbar.scrolled{box-shadow:0 5px 20px rgba(0,0,0,0.1)}
+        .nav-container{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:center}
+        .logo{font-family:var(--font-serif);font-size:1.8rem;font-weight:700;color:var(--primary-color);text-decoration:none;letter-spacing:1px}
+        .nav-menu{display:flex;gap:3rem}
+        .nav-link{color:var(--text-dark);text-decoration:none;font-size:0.95rem;font-weight:500;letter-spacing:0.5px;transition:all 0.3s ease;position:relative}
+        .nav-link::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--primary-color);transition:width 0.3s ease}
+        .nav-link:hover::after{width:100%}
+        .nav-link:hover{color:var(--primary-color)}
+        .lang-switch{display:flex;align-items:center;gap:0.5rem}
+        .lang-btn{background:none;border:none;color:var(--text-dark);cursor:pointer;font-size:0.9rem;font-weight:500;transition:all 0.3s ease;padding:0.5rem 1rem;border-radius:20px}
+        .lang-btn:hover,.lang-btn.active{background:var(--primary-color);color:var(--white)}
+        .lang-divider{color:var(--text-light)}
+        .diy-container{max-width:1200px;margin:8rem auto 4rem;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+        .diy-header{grid-column:1/-1;text-align:center;margin-bottom:3rem}
+        .diy-title{font-family:var(--font-serif);font-size:3.2rem;font-weight:700;color:var(--text-dark);margin-bottom:1.5rem;letter-spacing:-1px}
+        .diy-subtitle{font-size:1.15rem;color:var(--text-light);font-weight:400;line-height:1.6;max-width:600px;margin:0 auto}
+        .design-area{background:var(--white);border-radius:25px;padding:3rem;border:1px solid var(--light-gray);position:relative;box-shadow:var(--card-shadow)}
+        .design-area::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;background:linear-gradient(45deg,var(--primary-color),var(--secondary-color),var(--accent-color),var(--primary-color));border-radius:25px;z-index:-1;opacity:0.1}
+        .design-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem}
+        .design-title{font-family:var(--font-serif);font-size:1.6rem;color:var(--text-dark);font-weight:600}
+        .design-stats{display:flex;gap:2rem}
+        .stat-item{text-align:center}
+        .stat-label{font-size:0.85rem;color:var(--text-light);margin-bottom:0.25rem;font-weight:500}
+        .stat-value{font-size:1.3rem;font-weight:600;color:var(--text-dark)}
+        .bracelet-preview{width:100%;height:350px;display:flex;align-items:center;justify-content:center;position:relative;margin:2.5rem 0;background:var(--bg-light);border-radius:20px;border:1px solid var(--light-gray)}
+        .bracelet-container{position:relative;width:220px;height:220px}
+        .bracelet{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:200px;height:200px;border-radius:50%;background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(139,134,128,0.1));border:2px solid var(--light-gray)}
+        .beads-container{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:50%}
+        .bead{position:absolute;width:32px;height:32px;border-radius:50%;cursor:move;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;border:3px solid var(--light-gray);box-shadow:var(--card-shadow);background:var(--white)}
+        .bead:hover{transform:scale(1.2);box-shadow:var(--card-hover-shadow);border-color:var(--primary-color)}
+        .bead img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+        .design-controls{display:flex;gap:1.5rem;justify-content:center;margin-top:2.5rem}
+        .control-btn{padding:1rem 2.5rem;border:none;border-radius:50px;font-size:0.95rem;font-weight:600;cursor:pointer;transition:all 0.3s ease;text-transform:uppercase;letter-spacing:1px}
+        .clear-btn{background:none;border:2px solid var(--primary-color);color:var(--primary-color)}
+        .clear-btn:hover{background:var(--primary-color);color:var(--white);transform:translateY(-2px);box-shadow:var(--card-shadow)}
+        .save-btn{background:var(--primary-color);color:var(--white);box-shadow:var(--card-shadow)}
+        .save-btn:hover{transform:translateY(-2px);box-shadow:var(--card-hover-shadow);background:#B89429}
+        .crystal-library{background:var(--white);border-radius:25px;padding:3rem;border:1px solid var(--light-gray);height:fit-content;box-shadow:var(--card-shadow);position:relative}
+        .crystal-library::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;background:linear-gradient(45deg,var(--primary-color),var(--secondary-color),var(--accent-color),var(--primary-color));border-radius:25px;z-index:-1;opacity:0.1}
+        .library-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem}
+        .library-title{font-family:var(--font-serif);font-size:1.6rem;color:var(--text-dark);font-weight:600}
+        .search-box{position:relative}
+        .search-input{padding:0.75rem 1.5rem;background:var(--bg-light);border:1px solid var(--light-gray);border-radius:25px;color:var(--text-dark);font-size:0.95rem;width:220px;transition:all 0.3s ease}
+        .search-input:focus{outline:none;border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(212,175,55,0.1)}
+        .search-input::placeholder{color:var(--text-light)}
+        .crystal-categories{margin-bottom:2.5rem}
+        .category-tabs{display:flex;gap:1rem;margin-bottom:2rem;overflow-x:auto;padding-bottom:0.5rem}
+        .category-tab{padding:0.75rem 2rem;background:var(--bg-light);border:1px solid var(--light-gray);border-radius:25px;color:var(--text-dark);font-size:0.9rem;cursor:pointer;transition:all 0.3s ease;white-space:nowrap;font-weight:500}
+        .category-tab:hover,.category-tab.active{background:var(--primary-color);color:var(--white);border-color:var(--primary-color);box-shadow:var(--card-shadow)}
+        .crystals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:1.5rem}
+        .crystal-card{background:var(--white);border:1px solid var(--light-gray);border-radius:15px;padding:1.25rem;text-align:center;cursor:pointer;transition:all 0.3s ease;position:relative;box-shadow:var(--card-shadow)}
+        .crystal-card::before{content:'';position:absolute;top:-2px;left:-2px;right:-2px;bottom:-2px;background:linear-gradient(45deg,var(--primary-color),var(--secondary-color),var(--accent-color),var(--primary-color));border-radius:15px;z-index:-1;opacity:0;transition:opacity 0.3s ease}
+        .crystal-card:hover::before{opacity:0.1}
+        .crystal-card:hover{transform:translateY(-8px);box-shadow:var(--card-hover-shadow);border-color:var(--primary-color)}
+        .crystal-image{width:70px;height:70px;margin:0 auto 0.75rem;border-radius:50%;overflow:hidden;border:2px solid var(--light-gray);box-shadow:var(--card-shadow)}
+        .crystal-image img{width:100%;height:100%;object-fit:cover}
+        .crystal-name{font-size:0.85rem;color:var(--text-dark);margin-bottom:0.25rem;font-weight:500}
+        .crystal-size{font-size:0.75rem;color:var(--text-light);margin-bottom:0.25rem}
+        .crystal-price{font-size:0.85rem;font-weight:600;color:var(--primary-color)}
+        .footer{padding:4rem 2rem;background:var(--dark-gray);color:var(--white);margin-top:6rem}
+        .footer-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+        .footer-brand{flex:1;min-width:250px}
+        .footer-brand .logo{color:var(--primary-color);margin-bottom:1rem;display:inline-block}
+        .footer-brand p{color:var(--accent-color);font-size:0.95rem;line-height:1.6}
+        .footer-links{display:flex;gap:3rem;flex:2;justify-content:center}
+        .footer-link-group h4{font-family:var(--font-serif);font-size:1.2rem;color:var(--white);margin-bottom:1.5rem;font-weight:600}
+        .footer-link-group ul{list-style:none}
+        .footer-link-group li{margin-bottom:0.75rem}
+        .footer-link-group a{color:var(--accent-color);text-decoration:none;font-size:0.9rem;transition:all 0.3s ease}
+        .footer-link-group a:hover{color:var(--primary-color)}
+        .footer-copyright{width:100%;text-align:center;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1)}
+        .footer-copyright p{color:var(--accent-color);font-size:0.85rem}
+        @media (max-width:768px){.nav-menu{display:none}.diy-container{grid-template-columns:1fr;padding:1rem}.diy-title{font-size:2.2rem}.design-stats{flex-direction:column;gap:1rem}.bracelet-preview{height:300px}.bracelet-container{width:180px;height:180px}.bracelet{width:160px;height:160px}.beads-container{width:140px;height:140px}.bead{width:28px;height:28px}.footer-links{flex-direction:column;gap:2rem}.footer-content{flex-direction:column;text-align:center}}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">YDL</a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link" data-zh="首页" data-en="Home">首页</a>
+                <a href="index.html#collection" class="nav-link" data-zh="珍品系列" data-en="Collection">珍品系列</a>
+                <a href="index.html#energy" class="nav-link" data-zh="能量分类" data-en="Energy">能量分类</a>
+                <a href="index.html#about" class="nav-link" data-zh="关于YDL" data-en="About">关于YDL</a>
+                <a href="diy.html" class="nav-link" data-zh="定制设计" data-en="DIY Design">定制设计</a>
+            </div>
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="zh">中文</button>
+                <span class="lang-divider">/</span>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="diy-container">
+        <div class="diy-header">
+            <h1 class="diy-title" data-zh="水晶定制设计器" data-en="Crystal DIY Designer">水晶定制设计器</h1>
+            <p class="diy-subtitle" data-zh="创造属于你的独特水晶手串" data-en="Create Your Unique Crystal Bracelet">创造属于你的独特水晶手串</p>
+        </div>
+
+        <div class="design-area">
+            <div class="design-header">
+                <h2 class="design-title" data-zh="正在设计" data-en="Designing">正在设计</h2>
+                <div class="design-stats">
+                    <div class="stat-item">
+                        <div class="stat-label" data-zh="手围" data-en="Wrist Size">手围</div>
+                        <div class="stat-value" id="wristSize">15 cm</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label" data-zh="珠子" data-en="Beads">珠子</div>
+                        <div class="stat-value" id="beadCount">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bracelet-preview">
+                <div class="bracelet-container">
+                    <div class="bracelet"></div>
+                    <div class="beads-container" id="beadsContainer"></div>
+                </div>
+            </div>
+
+            <div class="design-controls">
+                <button class="control-btn clear-btn" data-zh="清空" data-en="Clear">清空</button>
+                <button class="control-btn save-btn" data-zh="保存设计" data-en="Save Design">保存设计</button>
+            </div>
+        </div>
+
+        <div class="crystal-library">
+            <div class="library-header">
+                <h2 class="library-title" data-zh="水晶库" data-en="Crystal Library">水晶库</h2>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="搜索水晶..." id="searchInput">
+                </div>
+            </div>
+
+            <div class="crystal-categories">
+                <div class="category-tabs">
+                    <div class="category-tab active" data-category="all" data-zh="全部" data-en="All">全部</div>
+                    <div class="category-tab" data-category="love" data-zh="爱之能量" data-en="Love Energy">爱之能量</div>
+                    <div class="category-tab" data-category="wealth" data-zh="财富能量" data-en="Wealth Energy">财富能量</div>
+                    <div class="category-tab" data-category="protection" data-zh="守护能量" data-en="Protection Energy">守护能量</div>
+                    <div class="category-tab" data-category="wisdom" data-zh="智慧能量" data-en="Wisdom Energy">智慧能量</div>
+                </div>
+            </div>
+
+            <div class="crystals-grid" id="crystalsGrid"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">YDL</div>
+                    <p data-zh="Your Dream Luminous" data-en="Your Dream Luminous">Your Dream Luminous</p>
+                    <p data-zh="每颗水晶都承载着大自然的能量与智慧" data-en="Every crystal carries nature's energy and wisdom">每颗水晶都承载着大自然的能量与智慧</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4 data-zh="产品" data-en="Products">产品</h4>
+                        <ul>
+                            <li><a href="index.html#collection" data-zh="珍品系列" data-en="Collection">珍品系列</a></li>
+                            <li><a href="index.html#energy" data-zh="能量分类" data-en="Energy">能量分类</a></li>
+                            <li><a href="diy.html" data-zh="定制设计" data-en="DIY Design">定制设计</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4 data-zh="关于我们" data-en="About Us">关于我们</h4>
+                        <ul>
+                            <li><a href="index.html#about" data-zh="品牌故事" data-en="Brand Story">品牌故事</a></li>
+                            <li><a href="index.html#about" data-zh="联系我们" data-en="Contact Us">联系我们</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-link-group">
+                        <h4 data-zh="客户服务" data-en="Customer Service">客户服务</h4>
+                        <ul>
+                            <li><a href="#" data-zh="配送政策" data-en="Shipping Policy">配送政策</a></li>
+                            <li><a href="#" data-zh="退换政策" data-en="Return Policy">退换政策</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-copyright">
+                    <p data-zh="© 2026 YDL Crystal Jewelry. All rights reserved." data-en="© 2026 YDL Crystal Jewelry. All rights reserved.">© 2026 YDL Crystal Jewelry. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const crystals = [
+            { id: 1, name: '彩虹萤石', nameEn: 'Rainbow Fluorite', size: '8mm', category: 'wisdom', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20colorful%20crackle%20rainbow%20fluorite%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 2, name: '海蓝宝', nameEn: 'Aquamarine', size: '8mm', category: 'wisdom', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20green%20aquamarine%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 3, name: '紫萤石', nameEn: 'Purple Fluorite', size: '8mm', category: 'wisdom', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20purple%20crackle%20fluorite%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 4, name: '粉晶', nameEn: 'Rose Quartz', size: '8mm', category: 'love', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20rose%20quartz%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 5, name: '草莓晶', nameEn: 'Strawberry Quartz', size: '8mm', category: 'love', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20strawberry%20quartz%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 6, name: '红胶花', nameEn: 'Red Flower Quartz', size: '8mm', category: 'love', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20red%20flower%20quartz%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 7, name: '金发晶', nameEn: 'Golden Rutilated Quartz', size: '8mm', category: 'wealth', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20golden%20rutilated%20quartz%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 8, name: '黄水晶', nameEn: 'Citrine', size: '8mm', category: 'wealth', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20citrine%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 9, name: '绿幽灵', nameEn: 'Green Phantom', size: '8mm', category: 'wealth', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20green%20phantom%20quartz%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 10, name: '黑发晶', nameEn: 'Black Tourmalinated Quartz', size: '8mm', category: 'protection', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20black%20tourmalinated%20quartz%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 11, name: '黑虎眼', nameEn: 'Black Tiger Eye', size: '8mm', category: 'protection', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20black%20tiger%20eye%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 12, name: '蓝晶石', nameEn: 'Kyanite', size: '8mm', category: 'protection', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20blue%20kyanite%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 13, name: '紫水晶', nameEn: 'Amethyst', size: '8mm', category: 'wisdom', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20amethyst%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 14, name: '白幽灵', nameEn: 'White Phantom', size: '8mm', category: 'wisdom', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20white%20phantom%20quartz%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' },
+            { id: 15, name: '超七多宝', nameEn: 'Super Seven', size: '8mm', category: 'wisdom', image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=single%20super%20seven%20bead%20extreme%20close%20up%20with%20detailed%20texture&image_size=square' }
+        ];
+
+        let currentBeads = [];
+        let currentLanguage = 'zh';
+
+        function renderCrystals(filter = 'all') {
+            const grid = document.getElementById('crystalsGrid');
+            const filteredCrystals = filter === 'all' ? crystals : crystals.filter(crystal => crystal.category === filter);
+            
+            grid.innerHTML = filteredCrystals.map(crystal => `
+                <div class="crystal-card" data-id="${crystal.id}">
+                    <div class="crystal-image">
+                        <img src="${crystal.image}" alt="${crystal.name}">
+                    </div>
+                    <div class="crystal-name">${currentLanguage === 'zh' ? crystal.name : crystal.nameEn}</div>
+                    <div class="crystal-size">${crystal.size}</div>
+                </div>
+            `).join('');
+
+            // 添加点击事件
+            document.querySelectorAll('.crystal-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const crystalId = parseInt(card.dataset.id);
+                    addBead(crystalId);
+                });
+            });
+        }
+
+        function addBead(crystalId) {
+            const crystal = crystals.find(c => c.id === crystalId);
+            if (crystal) {
+                currentBeads.push(crystal);
+                updateBracelet();
+                updateStats();
+            }
+        }
+
+        function updateBracelet() {
+            const container = document.getElementById('beadsContainer');
+            container.innerHTML = '';
+
+            const beadCount = currentBeads.length;
+            if (beadCount === 0) return;
+
+            const radius = 60; // 珠子容器半径
+            const angleStep = (2 * Math.PI) / beadCount;
+
+            currentBeads.forEach((bead, index) => {
+                const angle = index * angleStep;
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+
+                const beadElement = document.createElement('div');
+                beadElement.className = 'bead';
+                beadElement.style.left = `50%`;
+                beadElement.style.top = `50%`;
+                beadElement.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+                beadElement.dataset.index = index;
+
+                beadElement.innerHTML = `<img src="${bead.image}" alt="${bead.name}">`;
+                container.appendChild(beadElement);
+
+                // 添加拖拽功能
+                makeDraggable(beadElement);
+            });
+        }
+
+        function makeDraggable(element) {
+            let isDragging = false;
+            let startX, startY;
+
+            element.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                element.style.zIndex = 1000;
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const container = document.getElementById('beadsContainer');
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const angle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
+                const radius = 60;
+                
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+
+                element.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    element.style.zIndex = 1;
+                    // 这里可以添加重新排序的逻辑
+                }
+            });
+        }
+
+        function updateStats() {
+            const beadCount = currentBeads.length;
+            const wristSize = Math.max(13, 13 + beadCount * 0.5); // 简单计算手围
+
+            document.getElementById('beadCount').textContent = beadCount;
+            document.getElementById('wristSize').textContent = `${wristSize.toFixed(1)} cm`;
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            renderCrystals();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCrystals();
+            updateStats();
+
+            // 分类切换
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    renderCrystals(tab.dataset.category);
+                });
+            });
+
+            // 语言切换
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchLanguage(btn.getAttribute('data-lang'));
+                });
+            });
+
+            // 清空按钮
+            document.querySelector('.clear-btn').addEventListener('click', () => {
+                if (confirm(currentLanguage === 'zh' ? '确定要清空当前设计吗？' : 'Are you sure you want to clear the current design?')) {
+                    currentBeads = [];
+                    updateBracelet();
+                    updateStats();
+                }
+            });
+
+            // 保存按钮
+            document.querySelector('.save-btn').addEventListener('click', () => {
+                if (currentBeads.length === 0) {
+                    alert(currentLanguage === 'zh' ? '请先添加水晶珠子' : 'Please add crystal beads first');
+                    return;
+                }
+                alert(currentLanguage === 'zh' ? '设计已保存！' : 'Design saved!');
+            });
+
+            // 搜索功能
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const crystalCards = document.querySelectorAll('.crystal-card');
+                
+                crystalCards.forEach(card => {
+                    const crystalName = card.querySelector('.crystal-name').textContent.toLowerCase();
+                    if (crystalName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
